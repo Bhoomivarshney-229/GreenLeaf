@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html><head><title>Billing</title>
+<style>
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url("/static/bg.jpeg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(6px);
+    transform: scale(1.1);
+    z-index: -2;
+}
+body::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255,255,255,0.70);
+    z-index: -1;
+}
+form {
+    background: white;
+    padding: 25px;
+    width: 400px;
+    margin: 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    text-align: left;
+}
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+</style>
+</style></head>
+<body>
+<h2>Billing - New Bill</h2>
+<a href="/dashboard">Back to Dashboard</a>
+<form method="POST" action="/billing">
+<label>Select the Product:</label>
+<select name="product_id" required>
+{% for p in products %}
+<option value="{{ p['product_id'] }}">{{ p['name'] }} - Rs.{{ p['unit_price'] }} (Stock: {{ p['stock_qty'] }})</option>
+{% endfor %}
+</select>
+<label>Quantity:</label>
+<input type="number" name="quantity" min="1" value="1" required>
+<label>Discount (%):</label>
+<input type="number" name="discount" min="0" max="100" value="0">
+<button type="submit">Create the Bill</button>
+</form>
+{% if bill %}
+<div style="background:white;padding:20px;width:400px;margin:auto;border-radius:12px;">
+<h3>Bill Ready!</h3>
+<p>Product: {{ bill.name }}</p>
+<p>Qty: {{ bill.qty }} x Rs.{{ bill.price }} = Rs.{{ bill.total }}</p>
+<p>Discount: {{ bill.discount }}% = -Rs.{{ bill.discount_amt }}</p>
+<h3>Final Total: Rs.{{ bill.final }}</h3>
+</div>
+{% endif %}
+</body></html>

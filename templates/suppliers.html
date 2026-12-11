@@ -1,0 +1,15 @@
+<h2>Suppliers</h2>
+<a href="/add_supplier"><button>+ Add Supplier</button></a>
+<a href="/"><button>Back to Dashboard</button></a>
+<br><br>
+<table border="1" cellpadding="10">
+<tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th></tr>
+{% for s in suppliers %}
+<tr>
+  <td>{{ s['supplier_id'] }}</td>
+  <td>{{ s['name'] }}</td>
+  <td>{{ s['phone'] }}</td>
+  <td>{{ s['email'] }}</td>
+</tr>
+{% endfor %}
+</table>

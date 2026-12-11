@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dashboard</title></head>
+<style>
+body {
+    font-family: Arial;
+    padding: 20px;
+    margin: 0;
+    min-height: 100vh;
+    position: relative;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url("/static/bg.jpeg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(6px);
+    transform: scale(1.1);
+    z-index: -2;
+}
+body::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255,255,255,0.70);
+    z-index: -1;
+}
+table {
+    width: 90%;
+    max-width: 1000px;
+    margin: 20px auto;
+    background: white;
+    border-collapse: collapse;
+}
+</style>
+<body>  <h1>🌿 Welcome {{ user }}!</h1>
+  <a href="/logout">Logout</a>
+  <form method="GET" action="/dashboard" style="margin: 15px auto;">
+<input type="text" name="search" placeholder="Search product... e.g. Aata" value="{{ search }}" style="padding: 10px; width: 300px; border-radius: 6px; border: 1px solid #ccc;">
+<button type="submit" style="padding: 10px 15px; background: #333; color: white; border: none; border-radius: 6px;">Search</button>
+<a href="/dashboard" style="margin-left: 10px;">Clear</a>
+</form>
+  <h2>Products - Total {{ products|length }}</h2>
+  {% set low = products | selectattr('stock_qty', 'lt', 10) | list %}
+{% if low|length > 0 %}
+<p style="background: #ffcccc; color: darkred; padding: 10px; border-radius: 6px;">⚠️ Attention: {{ low|length }} products are running LOW on stock!</p>
+{% endif %}
+  <a href="/billing" style="background:blue;color:white;padding:10px 15px;border-radius:6px;text-decoration:none;">+ New Bill</a>
+  <a href="/add"><button style="padding:8px 15px; background:green; color:white; border:none;">+ Add Product</button></a>
+  <table border="1" cellpadding="8">
+<tr><th>ID</th><th>Name</th><th>Unit</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th></tr>
+{% for p in products %}
+    <tr>
+      <td>{{ p['product_id'] }}</td>
+      <td>{{ p['name'].rsplit(' ', 1)[0] }}</td>
+      <td>{{ p['name'].rsplit(' ', 1)[1] }}</td>
+      <td>{{ p['category'] }}</td>
+      <td>₹{{ p['unit_price'] }}</td>
+<td>
+  {% if p['stock_qty'] < 10 %}
+    <span style="background: red; color: white; padding: 3px 8px; border-radius: 5px;">LOW - {{ p['stock_qty'] }} left</span>
+  {% else %}
+    {{ p['stock_qty'] }}
+  {% endif %}
+</td>
+<td><a href="/edit/{{ p['product_id'] }}">Edit</a> | <a href="/delete/{{ p['product_id'] }}" onclick="return confirm('Delete karna hai?')">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
